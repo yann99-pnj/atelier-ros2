@@ -13,6 +13,8 @@ Présentation : https://yann99-pnj.github.io/atelier-ros2/
 
 Si l'atelier ne répond pas, tape dans le terminal de VS Code : `bash atelier/demarrer.sh`. Les journaux sont dans `/tmp/atelier`.
 
+Pour recevoir une nouvelle version dans un atelier déjà créé, tape dans le terminal de VS Code : `bash atelier/mettre_a_jour.sh`, puis recharge la page de l'atelier.
+
 Tout le monde peut ouvrir son propre atelier avec un compte GitHub. Pour garder tes modifications, fais un fork du dépôt.
 
 ## Le contenu
