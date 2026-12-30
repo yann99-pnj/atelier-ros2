@@ -33,3 +33,5 @@ code{font-family:'JetBrains Mono',monospace;font-size:.86em;background:var(--fon
 @media(max-width:700px){main{flex-direction:column}#lecons{width:auto;max-height:42%;border-right:0;border-bottom:1px solid var(--trait)}}
 .tri{padding:10px 16px 0;color:var(--doux)}.tri label{color:var(--encre);font-weight:700;margin-right:10px}
 .grand #lecons,.grand #poignee,.grand #barreTerm,.grand #terms{display:none}
+#ws{display:flex;align-items:center;gap:8px}#ws select,#ws input{background:#fff;color:var(--encre);border:0;border-radius:6px;padding:5px 8px;min-height:34px;max-width:170px}#wsCreer{display:flex;gap:6px}#wsErr{font-size:15px;max-width:330px;line-height:1.25}#etat{white-space:nowrap}
+@media(max-width:1000px){header{flex-wrap:wrap}}

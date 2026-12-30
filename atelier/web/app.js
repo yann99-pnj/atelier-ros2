@@ -25,9 +25,10 @@ $('fermer').onclick=async()=>{const t=T.get(actif);T.delete(actif);t.ws.close();
 // Ctrl + C d'abord : le terminal est libéré si un programme y tournait encore (sauf suite d'installation)
 const executer=(i,c)=>{const t=montrer(i),va=()=>{if(t.ws?.readyState===1&&t.pret)envoyer(t,{e:c+'\r'});else t.file.push({e:c+'\r'})};if(t.pret&&!/^(cd|construire|rosdep)/.test(c)){envoyer(t,{e:'\x03'});setTimeout(va,400)}else va()};
 // ---------- Vues ----------
+const INFO={bureau:'Les fenêtres se déplacent comme sur un PC. Clic droit sur le fond : menu.',graphe:'Clique sur un topic pour lire son dernier message.',fichiers:''};
 function vue(v){document.querySelectorAll('[data-vue]').forEach(b=>b.setAttribute('aria-selected',b.dataset.vue===v));for(const x of['bureau','graphe','fichiers'])$('v-'+x).hidden=x!==v;garder('vue',v);
 if(v==='graphe')dessiner(true);if(v==='fichiers'){lister();ed?.resize()}
-$('infoVue').textContent={bureau:'Les fenêtres se déplacent comme sur un PC. Clic droit sur le fond : menu.',graphe:'Clique sur un topic pour lire son dernier message.',fichiers:'Dossier ros2_ws/src'}[v]}
+$('infoVue').textContent=INFO[v]}
 document.querySelectorAll('[data-vue]').forEach(b=>b.onclick=()=>vue(b.dataset.vue));
 // ---------- Bureau ----------
 let rfb;function bureau(){$('ecran').textContent='';rfb=new RFB($('ecran'),WS+'/ws/vnc',{});rfb.scaleViewport=true;rfb.background='#24405a';rfb.addEventListener('disconnect',()=>setTimeout(bureau,2500))}
@@ -59,7 +60,7 @@ $('detail').onclick=e=>{const t=e.target.dataset.relire;if(t)lireTopic(t)};
 let ed,F=[],ouvert=null,sale=false;ace.config.set('basePath','/web/lib');
 const MODE={py:'python',xml:'xml',xacro:'xml',urdf:'xml',sdf:'xml',world:'xml',yaml:'yaml',yml:'yaml',rviz:'yaml',md:'markdown',cpp:'c_cpp',hpp:'c_cpp',h:'c_cpp',c:'c_cpp',sh:'sh'};
 async function lister(){F=await(await fetch('/api/fichiers')).json();arbre()}
-function arbre(){const q=$('filtre').value.toLowerCase(),d={};F.filter(f=>f.toLowerCase().includes(q)).forEach(f=>{const i=f.lastIndexOf('/');(d[f.slice(0,i)]||=[]).push(f)});$('arbre').innerHTML=Object.entries(d).map(([k,v])=>`<b>${h(k)}</b>${v.map(f=>`<button type=button data-f="${h(f)}" aria-current=${f===ouvert}>${h(f.split('/').pop())}</button>`).join('')}`).join('')||'<p>Aucun fichier.</p>'}
+function arbre(){const q=$('filtre').value.toLowerCase(),d={};F.filter(f=>f.toLowerCase().includes(q)).forEach(f=>{const i=f.lastIndexOf('/');(d[f.slice(0,i)]||=[]).push(f)});$('arbre').innerHTML=Object.entries(d).map(([k,v])=>`<b>${h(k)}</b>${v.map(f=>`<button type=button data-f="${h(f)}" aria-current=${f===ouvert}>${h(f.split('/').pop())}</button>`).join('')}`).join('')||'<p>Aucun fichier. Crée un paquet avec la leçon 6, ou clique sur « Nouveau fichier ».</p>'}
 $('filtre').oninput=arbre;$('arbre').onclick=e=>{const f=e.target.dataset.f;if(f)ouvrirFichier(f)};
 const titre=()=>{$('nomFichier').textContent=ouvert?ouvert+(sale?' (non enregistré)':''):'Choisis un fichier à gauche.';$('enregistrer').disabled=!sale};
 async function ouvrirFichier(f){if(f===ouvert)return;if(sale)await sauver();const r=await fetch('/api/fichier?f='+encodeURIComponent(f));if(!r.ok){$('nomFichier').textContent=`${f} n’existe pas encore. Fais d’abord l’étape qui le crée.`;return}
@@ -68,6 +69,16 @@ ed.muet=true;ed.session.setMode('ace/mode/'+(MODE[f.split('.').pop()]||'text'));
 async function sauver(){if(!ouvert||!sale)return;const r=await fetch('/api/fichier?f='+encodeURIComponent(ouvert),{method:'PUT',body:JSON.stringify({texte:ed.getValue()})});if(r.ok){sale=false;titre()}else $('nomFichier').textContent='Enregistrement impossible. Garde une copie de ton texte.'}
 $('enregistrer').onclick=sauver;addEventListener('beforeunload',e=>{if(sale)e.preventDefault()});
 $('nouveau').onclick=()=>{const b=$('nouveau'),i=document.createElement('input');i.type='text';i.placeholder='paquet/dossier/nom.py';i.setAttribute('aria-label','Chemin du nouveau fichier');i.style.cssText='padding:6px 10px;width:100%';b.replaceWith(i);i.focus();const fin=()=>i.isConnected&&i.replaceWith(b);i.onblur=fin;i.onkeydown=async e=>{if(e.key==='Escape')fin();if(e.key==='Enter'&&i.value.trim()){const f=i.value.trim();if(!F.includes(f)){const r=await fetch('/api/fichier?f='+encodeURIComponent(f),{method:'PUT',body:JSON.stringify({texte:''})});if(!r.ok){$('nomFichier').textContent='Nom refusé. Utilise une extension comme .py, .yaml ou .xacro.';return fin()}}fin();await lister();ouvrirFichier(f)}}};
+// ---------- Workspaces ----------
+const montrerWs=o=>{$('wsListe').innerHTML=o.liste.map(w=>`<option value="${h(w)}" ${w===o.actif?'selected':''}>${h(w)}${w==='ros2_ws'?' (exemples)':''}</option>`).join('');INFO.fichiers='Dossier '+o.actif+'/src';if(!$('v-fichiers').hidden)$('infoVue').textContent=INFO.fichiers};
+async function choisirWs(nom,creer){if(sale)await sauver();const r=await fetch('/api/workspaces',{method:'POST',body:JSON.stringify({nom,creer})}),o=await r.json();$('wsErr').textContent=o.erreur||'';if(!r.ok)return false;montrerWs(o);
+ouvert=null;sale=false;if(ed){ed.muet=true;ed.setValue('');ed.muet=false}titre();await lister();const t=T.get(actif);if(t?.pret)envoyer(t,{e:'\r'});return true} // Entrée : le terminal affiché rejoint le nouveau workspace
+$('wsListe').onchange=e=>choisirWs(e.target.value);
+$('wsNouveau').onclick=()=>{$('wsNouveau').hidden=true;$('wsCreer').hidden=false;$('wsNom').focus()};
+const finWs=()=>{$('wsNouveau').hidden=false;$('wsCreer').hidden=true;$('wsNom').value=''};
+$('wsNom').onkeydown=e=>{if(e.key==='Escape'){$('wsErr').textContent='';finWs()}};$('wsNom').oninput=()=>{$('wsErr').textContent=''};
+$('ws').onsubmit=async e=>{e.preventDefault();const n=$('wsNom').value.trim();if(!n){$('wsErr').textContent='Écris un nom, par exemple hrc_ws.';return}if(await choisirWs(n,true)){finWs();vue('fichiers')}};
+fetch('/api/workspaces').then(r=>r.json()).then(montrerWs);
 // ---------- Leçons ----------
 $('choixLecon').innerHTML=LECONS.map((l,i)=>`<option value=${i}>${i+1}. ${h(l.t)}</option>`).join('');
 const NV={bureau:'Voir le bureau',graphe:'Voir le graphe',fichiers:'Voir le fichier'};

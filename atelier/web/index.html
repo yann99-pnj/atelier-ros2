@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="/web/lib/xterm.css"><link rel="stylesheet" href="/web/style.css"></head>
 <body>
-<header><b class="marque">Atelier ROS 2</b><span id="etat"></span>
+<header><b class="marque">Atelier ROS 2</b><form id="ws"><label for="wsListe">Workspace</label><select id="wsListe"></select><button type="button" id="wsNouveau">Nouveau workspace</button><span id="wsCreer" hidden><input id="wsNom" placeholder="mon_ws" maxlength="40" autocomplete="off" spellcheck="false" aria-label="Nom du nouveau workspace" aria-describedby="wsErr"><button>Créer</button></span><span id="wsErr" aria-live="polite"></span></form><span id="etat"></span>
 <button type="button" id="voirLecons" aria-pressed="true">Leçons</button></header>
 <main>
 <aside id="lecons" aria-label="Leçons"><label for="choixLecon">Leçon</label><select id="choixLecon"></select><div id="lecon"></div></aside>

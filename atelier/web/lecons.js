@@ -24,7 +24,8 @@ const LECONS=[
 ['Ouvre la tortue sur le bureau.','ros2 run turtlesim turtlesim_node',1,'bureau'],
 ['Demande-lui de tourner à 1,57 radian (90 degrés) et suis l’avancement.','ros2 action send_goal /turtle1/rotate_absolute turtlesim/action/RotateAbsolute "{theta: 1.57}" --feedback',2],
 ['Pilote-la au clavier : clique dans le terminal 3, puis utilise les flèches.','ros2 run turtlesim turtle_teleop_key',3]]},
-{t:'Créer ton propre paquet',p:'Un paquet regroupe ce qui se partage et se compile ensemble. Crée un nouveau paquet quand le code a un autre rôle ou peut servir ailleurs. Crée seulement un nœud quand c’est une tâche de plus dans le même rôle.',e:[
+{t:'Créer ton workspace et ton paquet',p:'Un workspace est le dossier d’un projet : ton code va dans <code>src</code>, et colcon range le résultat dans <code>build</code> et <code>install</code>. Un paquet regroupe ce qui se partage et se compile ensemble. Crée un nouveau paquet quand le code a un autre rôle ou peut servir ailleurs. Crée seulement un nœud quand c’est une tâche de plus dans le même rôle.',e:[
+['En haut de la page, clique sur « Nouveau workspace » et donne-lui un nom, par exemple <code>hrc_ws</code>. Le terminal s’y place tout seul. Les exemples restent utilisables.',null,0,'fichiers'],
 ['Crée le paquet et un premier nœud.','cd $ROS_WS/src && ros2 pkg create mon_paquet --build-type ament_python --license Apache-2.0 --node-name mon_noeud --dependencies rclpy std_msgs',1],
 ['Compile. La commande <code>construire</code> lance <code>colcon build --symlink-install</code>, puis recharge l’environnement pour que ROS trouve ton paquet.','construire',1],
 ['Lance ton nœud.','ros2 run mon_paquet mon_noeud',1],
@@ -52,6 +53,7 @@ const LECONS=[
 ['Lance Nav2. Attends le message « Managed nodes are active ».','ros2 launch nav2_bringup navigation_launch.py use_sim_time:=true',2,'bureau'],
 ['Dans RViz, clique sur « 2D Goal Pose », puis sur la carte. Ou envoie le but par une commande :','ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose "{pose: {header: {frame_id: map}, pose: {position: {x: -1.0, y: 1.0}, orientation: {w: 1.0}}}}"',3]]},
 {t:'Travailler sur ton projet',p:'L’atelier est un vrai Linux avec un vrai ROS 2. Tu peux y apporter ton workspace. Tes fichiers restent dans le codespace, mais seul GitHub les garde pour de bon.',e:[
+['Choisis ou crée le workspace qui va l’accueillir, en haut de la page.',null,0],
 ['Récupère ton paquet : remplace l’adresse par celle de ton dépôt.','cd $ROS_WS/src && git clone https://github.com/TON-COMPTE/TON-DEPOT.git',1],
 ['Installe ce qui manque.','rosdep update && sudo apt-get update && rosdep install --from-paths $ROS_WS/src --ignore-src -r -y',1],
 ['Compile.','construire',1],
