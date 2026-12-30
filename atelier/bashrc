@@ -18,7 +18,6 @@ unset ROS_WS; _atelier_ws
 export DISPLAY="${ATELIER_DISPLAY:-:1}"
 export LIBGL_ALWAYS_SOFTWARE=1          # pas de carte graphique dans le cloud : rendu par le processeur
 export QT_QPA_PLATFORM=xcb
-export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
 alias ws='cd "$ROS_WS"'
 alias construire='(cd "$ROS_WS" && colcon build --symlink-install) && . "$ROS_WS/install/local_setup.bash"'
 if [ -n "$PS1" ]; then
