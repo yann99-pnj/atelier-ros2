@@ -35,7 +35,8 @@ def main():
     rclpy.init(signal_handler_options=SignalHandlerOptions.NO)
     noeud = EviteObstacle()
     try:
-        rclpy.spin(noeud)
+        while True:  # on rend la main 5 fois par seconde, pour que Ctrl + C soit toujours entendu
+            rclpy.spin_once(noeud, timeout_sec=0.2)
     except (KeyboardInterrupt, ExternalShutdownException):
         if rclpy.ok():
             noeud.pub.publish(Twist())  # arrêter le robot en partant
