@@ -8,10 +8,12 @@ Présentation : https://yann99-pnj.github.io/atelier-ros2/
 
 ## Ouvrir l'atelier
 
-1. Clique sur le bouton ci-dessus et attends l'installation (environ 10 minutes la première fois).
+1. Clique sur le bouton ci-dessus et attends l'installation (5 à 10 minutes la première fois).
 2. Dans VS Code, onglet **PORTS**, clique sur le globe de la ligne **Atelier ROS 2 (8080)**.
 
 Si l'atelier ne répond pas, tape dans le terminal de VS Code : `bash atelier/demarrer.sh`. Les journaux sont dans `/tmp/atelier`.
+
+Tout le monde peut ouvrir son propre atelier avec un compte GitHub. Pour garder tes modifications, fais un fork du dépôt.
 
 ## Le contenu
 
