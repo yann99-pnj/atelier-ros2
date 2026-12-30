@@ -1,6 +1,6 @@
 :root{--encre:#17303b;--doux:#4f6570;--fond:#e9eff1;--carte:#fff;--trait:#c5d2d7;--noeud:#0b6e7f;--topic:#c2480a;--ok:#1b7f4b;--nuit:#0f2027;color-scheme:light}
 *{box-sizing:border-box}[hidden]{display:none!important}
-html,body{height:100%;margin:0}body{display:flex;flex-direction:column;background:var(--fond);color:var(--encre);font:16px/1.5 Figtree,system-ui,sans-serif}
+html,body{height:100%;margin:0}body{overflow:hidden;display:flex;flex-direction:column;background:var(--fond);color:var(--encre);font:16px/1.5 Figtree,system-ui,sans-serif}
 button,select,input{font:inherit;color:inherit}
 button{background:var(--carte);border:1px solid var(--trait);border-radius:6px;padding:5px 12px;min-height:34px;cursor:pointer}
 button:hover{border-color:var(--encre)}button:disabled{opacity:.5;cursor:default}
@@ -32,3 +32,4 @@ code{font-family:'JetBrains Mono',monospace;font-size:.86em;background:var(--fon
 @media(max-width:900px){#lecons{width:300px}#detail{width:240px}#liste{width:200px}}
 @media(max-width:700px){main{flex-direction:column}#lecons{width:auto;max-height:42%;border-right:0;border-bottom:1px solid var(--trait)}}
 .tri{padding:10px 16px 0;color:var(--doux)}.tri label{color:var(--encre);font-weight:700;margin-right:10px}
+.grand #lecons,.grand #poignee,.grand #barreTerm,.grand #terms{display:none}

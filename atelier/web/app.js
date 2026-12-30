@@ -75,6 +75,7 @@ function lecon(i){const l=LECONS[i];garder('lecon',i);$('choixLecon').value=i;$(
 $('choixLecon').onchange=e=>lecon(+e.target.value);
 $('lecon').onclick=async e=>{const d=e.target.dataset,l=LECONS[$('choixLecon').value];if(d.suite)return lecon(+d.suite);const k=d.e??d.v;if(k==null)return;const s=l.e[k];if(s[3]){vue(s[3]);if(s[4]){await ouvrirFichier(s[4])}}if(d.e!=null){if(s[1].includes('.launch.py')&&s[1].includes('atelier_demo')){e.target.disabled=true;await nettoyer();e.target.disabled=false}executer(s[2],s[1])}};
 $('voirLecons').onclick=()=>{const v=$('lecons').toggleAttribute('hidden');$('voirLecons').setAttribute('aria-pressed',!v);ajuster(T.get(actif))};
+$('grand').onclick=()=>{const g=document.body.classList.toggle('grand');$('grand').textContent=g?'Réduire':'Agrandir';$('grand').setAttribute('aria-pressed',g);dispatchEvent(new Event('resize'));ed?.resize()};
 // ---------- Taille des terminaux ----------
 const hauteur=p=>{p=Math.max(90,Math.min($('travail').clientHeight-260,p));$('terms').style.height=p+'px';ajuster(T.get(actif));ed?.resize()};
 $('poignee').onpointerdown=e=>{e.preventDefault();$('poignee').setPointerCapture(e.pointerId);const y=e.clientY,d=$('terms').clientHeight;$('poignee').onpointermove=m=>hauteur(d+y-m.clientY);$('poignee').onpointerup=()=>$('poignee').onpointermove=null};
