@@ -1,0 +1,18 @@
+# Environnement commun à tous les terminaux de l'atelier
+ATELIER_RACINE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+export ATELIER_RACINE
+[ -f /opt/ros/jazzy/setup.bash ] && . /opt/ros/jazzy/setup.bash
+[ -f "$ATELIER_RACINE/ros2_ws/install/local_setup.bash" ] && . "$ATELIER_RACINE/ros2_ws/install/local_setup.bash"
+export DISPLAY="${ATELIER_DISPLAY:-:1}"
+export LIBGL_ALWAYS_SOFTWARE=1          # pas de carte graphique dans le cloud : rendu par le processeur
+export QT_QPA_PLATFORM=xcb
+export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
+export ROS_WS="$ATELIER_RACINE/ros2_ws"
+alias ws='cd "$ROS_WS"'
+alias construire='(cd "$ROS_WS" && colcon build --symlink-install) && . "$ROS_WS/install/local_setup.bash"'
+if [ -n "$PS1" ]; then
+  PS1='\[\e[1;36m\]\W\[\e[0m\] $ '
+  if command -v register-python-argcomplete >/dev/null; then
+    eval "$(register-python-argcomplete ros2)"; eval "$(register-python-argcomplete colcon)"
+  fi
+fi

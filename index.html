@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atelier ROS 2 : travailler sur ROS 2 dans le navigateur</title>
+<meta name="description" content="Un vrai ROS 2 Jazzy dans le navigateur, sans installation : terminaux, RViz, Gazebo, graphe en direct et 12 leçons en français. Gratuit avec un compte GitHub.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700;800&display=swap">
+<style>
+:root{--encre:#17303b;--doux:#4f6570;--noeud:#0b6e7f;--topic:#c2480a;--fond:#e9eff1;color-scheme:light}*{box-sizing:border-box}
+body{margin:0;color:var(--encre);background:#fff;font:18px/1.6 Figtree,system-ui,sans-serif}.w{max-width:1080px;margin:auto;padding-inline:20px}
+.tete{background:var(--noeud);color:#fff;padding:52px 0 150px}h1{font-size:clamp(36px,6vw,64px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0 0 16px;max-width:17ch;text-wrap:balance}.tete p{font-size:20px;max-width:58ch;margin:0 0 24px}
+.go{display:inline-block;background:#fff;color:var(--topic);font-weight:800;font-size:20px;padding:14px 26px;border-radius:8px;text-decoration:none}.go:hover{background:#ffe9dc}:focus-visible{outline:3px solid #ffb057;outline-offset:3px}
+.cap{margin-top:-115px}.cap img{width:100%;height:auto;display:block;border:1px solid #9fb3bb;border-radius:8px}.cap p{color:var(--doux);font-size:16px}
+h2{font-size:32px;line-height:1.15;margin:56px 0 12px}h3{font-size:20px;margin:0 0 4px}p,li{max-width:68ch}a{color:var(--noeud)}
+.trois{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:26px 40px;margin-top:20px}.trois p{margin:0}
+ol{padding-left:24px}li{margin-bottom:10px}code{background:var(--fond);padding:.1em .35em;border-radius:4px;font-size:.9em}
+.note{background:var(--fond);padding:18px 22px;border-radius:8px}.note p:last-child{margin-bottom:0}.note p:first-child{margin-top:0}footer{margin-top:60px;padding:26px 0;background:var(--fond);font-size:16px}
+</style></head><body>
+<div class="tete"><div class="w"><h1>ROS 2 dans ton navigateur</h1><p>Un vrai ROS 2 Jazzy, avec RViz et Gazebo, sans rien installer. Il te faut un compte GitHub gratuit et un ordinateur, même modeste.</p>
+<a class="go" href="https://codespaces.new/yann99-pnj/atelier-ros2?quickstart=1">Ouvrir l’atelier</a></div></div>
+<main class="w"><div class="cap"><img src="capture.webp" width="1280" height="800" alt="L’atelier : une leçon à gauche, RViz avec la carte d’une pièce en haut, un terminal en bas"><p>Le robot de démonstration cartographie une pièce avec son lidar simulé.</p></div>
+<h2>Ce que tu peux faire</h2><div class="trois">
+<div><h3>Lancer</h3><p>Des terminaux Linux complets, et des boutons qui lancent les commandes des leçons.</p></div>
+<div><h3>Voir</h3><p>Un bureau pour RViz, Gazebo, rqt et turtlesim, affiché dans la page.</p></div>
+<div><h3>Comprendre</h3><p>Le graphe des nœuds et des topics se dessine en direct. Clique sur un topic pour lire un message.</p></div>
+<div><h3>Coder</h3><p>Un éditeur simple dans l’atelier, et VS Code complet dans l’autre onglet.</p></div>
+<div><h3>Apprendre</h3><p>12 leçons, de « deux nœuds qui se parlent » à la navigation autonome avec Nav2.</p></div>
+<div><h3>Apporter ton projet</h3><p>Clone ton dépôt dans <code>ros2_ws/src</code>, compile avec <code>construire</code>, et continue.</p></div></div>
+<h2>Première ouverture</h2><ol>
+<li>Clique sur <b>Ouvrir l’atelier</b>, connecte-toi à GitHub, puis confirme avec le bouton vert.</li>
+<li>Attends l’installation, environ dix minutes la première fois. Les fois suivantes, compte une minute.</li>
+<li>VS Code s’affiche. En bas, ouvre l’onglet <b>PORTS</b>, puis clique sur le globe de la ligne <b>Atelier ROS 2 (8080)</b>.</li>
+<li>L’atelier s’ouvre dans un nouvel onglet. Commence par la leçon 1.</li></ol>
+<p>Pour y revenir plus tard, le même bouton propose de reprendre ton atelier, avec tes fichiers.</p>
+<h2>C’est gratuit jusqu’où ?</h2><div class="note"><p>GitHub offre chaque mois 120 heures-cœur et 15 Go de stockage à chaque compte personnel. L’atelier utilise 2 cœurs : cela fait <b>60 heures par mois</b>. Sans moyen de paiement enregistré, GitHub bloque l’accès une fois le quota atteint, sans facturer.</p>
+<p><b>Pour ne pas gaspiller :</b> quand tu as fini, va sur <a href="https://github.com/codespaces">github.com/codespaces</a>, menu « … », puis « Stop codespace ». Il s’arrête aussi seul après 30 minutes sans activité. Si cela arrive pendant que tu travailles, garde l’onglet VS Code ouvert et allonge le délai dans tes <a href="https://github.com/settings/codespaces">réglages Codespaces</a>. Garde un seul atelier, car chacun occupe plusieurs Go.</p>
+<p><b>Pour ne rien perdre :</b> enregistre ton travail sur GitHub. Par défaut, un codespace inutilisé pendant 30 jours est supprimé.</p></div>
+<h2>Bon à savoir</h2><ul><li>Il n’y a pas de carte graphique : RViz est fluide, la fenêtre 3D de Gazebo l’est moins. La simulation tourne donc sans fenêtre par défaut.</li><li>Impossible de brancher un vrai robot en USB : pour ça, garde ROS 2 sur ton PC.</li><li>L’atelier donne un terminal. Laisse son port en « Private » : toi seul dois pouvoir l’ouvrir.</li></ul></main>
+<footer><div class="w">Code source : <a href="https://github.com/yann99-pnj/atelier-ros2">github.com/yann99-pnj/atelier-ros2</a>. Pour apprendre pas à pas : <a href="https://yann99-pnj.github.io/formation-ros2/">la formation ROS 2</a>. Projet indépendant, sans lien avec Open Robotics ni GitHub.</div></footer>
+</body></html>

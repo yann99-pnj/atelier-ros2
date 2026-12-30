@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atelier ROS 2</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M7 9h18M7 9v14M25 9L7 23' stroke='%23e8590c' stroke-width='3' fill='none'/><circle cx='7' cy='9' r='5' fill='%230b6e7f'/><circle cx='25' cy='9' r='5' fill='%230b6e7f'/><circle cx='7' cy='23' r='5' fill='%230b6e7f'/></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/web/lib/xterm.css"><link rel="stylesheet" href="/web/style.css"></head>
+<body>
+<header><b class="marque">Atelier ROS 2</b><span id="etat"></span>
+<button type="button" id="voirLecons" aria-pressed="true">Leçons</button></header>
+<main>
+<aside id="lecons" aria-label="Leçons"><label for="choixLecon">Leçon</label><select id="choixLecon"></select><div id="lecon"></div></aside>
+<section id="travail">
+ <div class="barre" role="tablist" aria-label="Vues">
+  <button role="tab" data-vue="bureau" aria-selected="true">Bureau</button>
+  <button role="tab" data-vue="graphe" aria-selected="false">Graphe en direct</button>
+  <button role="tab" data-vue="fichiers" aria-selected="false">Fichiers</button>
+  <span class="info" id="infoVue"></span></div>
+ <div id="haut">
+  <div class="vue" id="v-bureau"><div id="ecran"></div><p class="vide" id="bureauVide">Le bureau est vide pour l’instant. Les fenêtres de RViz, Gazebo ou turtlesim s’ouvriront ici.</p></div>
+  <div class="vue" id="v-graphe" hidden><div id="toile"></div><aside id="detail" aria-live="polite"></aside></div>
+  <div class="vue" id="v-fichiers" hidden><div id="liste"><input id="filtre" type="search" placeholder="Filtrer" aria-label="Filtrer les fichiers"><div id="arbre"></div><button type="button" id="nouveau">Nouveau fichier</button></div>
+   <div id="edition"><div class="barre2"><span id="nomFichier">Choisis un fichier à gauche.</span><button type="button" id="enregistrer" disabled>Enregistrer</button></div><div id="editeur"></div></div></div>
+ </div>
+ <div id="poignee" role="separator" aria-orientation="horizontal" aria-label="Redimensionner les terminaux" tabindex="0"></div>
+ <div class="barre" id="barreTerm"><span id="ongletsTerm" role="tablist" aria-label="Terminaux"></span><button type="button" id="plus">Nouveau terminal</button><span class="info"></span><button type="button" id="stop" title="Envoie Ctrl + C au terminal affiché">Arrêter le programme</button><button type="button" id="toutStop" title="Arrête tous les nœuds, RViz et Gazebo, dans tous les terminaux">Tout arrêter</button><button type="button" id="fermer">Fermer</button></div>
+ <div id="terms"></div>
+</section></main>
+<script src="/web/lib/xterm.js"></script><script src="/web/lib/addon-fit.js"></script><script src="/web/lib/ace.js"></script>
+<script src="/web/lecons.js"></script><script type="module" src="/web/app.js"></script>
+</body></html>

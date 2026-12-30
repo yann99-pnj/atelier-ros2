@@ -1,0 +1,34 @@
+:root{--encre:#17303b;--doux:#4f6570;--fond:#e9eff1;--carte:#fff;--trait:#c5d2d7;--noeud:#0b6e7f;--topic:#c2480a;--ok:#1b7f4b;--nuit:#0f2027;color-scheme:light}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%;margin:0}body{display:flex;flex-direction:column;background:var(--fond);color:var(--encre);font:16px/1.5 Figtree,system-ui,sans-serif}
+button,select,input{font:inherit;color:inherit}
+button{background:var(--carte);border:1px solid var(--trait);border-radius:6px;padding:5px 12px;min-height:34px;cursor:pointer}
+button:hover{border-color:var(--encre)}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #ffb057;outline-offset:1px}
+header{display:flex;align-items:center;gap:16px;padding:7px 14px;background:var(--noeud);color:#fff}
+.marque{font-size:19px;font-weight:800}#etat{margin-left:auto;font-size:15px}header button{background:none;color:#fff;border-color:#ffffff80}header button[aria-pressed=true]{background:#fff;color:var(--encre)}
+main{flex:1;min-height:0;display:flex}
+#lecons{width:370px;flex:none;overflow:auto;background:var(--carte);border-right:1px solid var(--trait);padding:14px 16px}
+#lecons label{font-weight:700}#choixLecon{width:100%;margin:4px 0 14px;padding:8px;border:1px solid var(--trait);border-radius:6px;background:#fff}
+#lecon h1{font-size:23px;line-height:1.2;margin:0 0 8px}#lecon p{margin:0 0 10px}.pq{background:var(--fond);border-radius:8px;padding:10px 12px}
+ol.pas{list-style:none;padding:0;margin:16px 0;counter-reset:p}ol.pas>li{counter-increment:p;border-top:1px solid var(--trait);padding:12px 0 12px 34px;position:relative}
+ol.pas>li::before{content:counter(p);position:absolute;left:0;top:12px;width:24px;height:24px;border-radius:50%;background:var(--noeud);color:#fff;text-align:center;font-weight:700;font-size:14px;line-height:24px}
+code{font-family:'JetBrains Mono',monospace;font-size:.86em;background:var(--fond);padding:.1em .3em;border-radius:4px;overflow-wrap:anywhere}
+.cmd{display:block;background:var(--nuit);color:#e4f1f4;padding:8px 10px;border-radius:6px;margin:0 0 8px;white-space:pre-wrap;font-size:13.5px}
+.lance{background:var(--topic);border-color:var(--topic);color:#fff;font-weight:700}.lance:hover{background:#9f3a06}.rang{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+#travail{flex:1;min-width:0;display:flex;flex-direction:column}
+.barre{display:flex;align-items:center;gap:6px;padding:6px 10px;flex:none;overflow-x:auto}.barre button{white-space:nowrap}.info{flex:1;color:var(--doux);font-size:15px;white-space:nowrap}
+[role=tab]{border-color:transparent;background:none;font-weight:500}[role=tab][aria-selected=true]{background:var(--encre);color:#fff}
+#haut{flex:1 1 0;min-height:120px;position:relative}.vue{position:absolute;inset:0}
+#v-bureau{background:#24405a}#ecran{position:absolute;inset:0}.vide{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);color:#fff;background:#17303be6;padding:14px 20px;border-radius:8px;width:min(420px,90%);text-align:center;margin:0;pointer-events:none}
+#v-graphe{display:flex;background:var(--carte)}#toile{flex:1;overflow:auto;min-width:0}#toile p{padding:20px;max-width:56ch}#detail{width:320px;flex:none;border-left:1px solid var(--trait);padding:14px;overflow:auto}#detail:empty{display:none}#detail h2{font-size:18px;margin:0 0 6px;overflow-wrap:anywhere}#detail pre{background:var(--fond);padding:10px;border-radius:6px;font:13px/1.45 'JetBrains Mono',monospace;white-space:pre-wrap}
+#toile svg{display:block}#toile text{font:500 14px Figtree,sans-serif}#toile .n rect{fill:var(--noeud)}#toile .t rect{fill:#fff;stroke:var(--topic);stroke-width:2}#toile .n text{fill:#fff}#toile .t text{fill:var(--topic)}#toile .t{cursor:pointer}#toile path{fill:none;stroke:#8aa0a9;stroke-width:2}#toile .co{font-size:15px;font-weight:700;fill:var(--doux)}#toile .eteint{opacity:.18}
+#v-fichiers{display:flex;background:var(--carte)}#liste{width:270px;flex:none;border-right:1px solid var(--trait);display:flex;flex-direction:column;gap:8px;padding:10px}#arbre{flex:1;overflow:auto}#filtre{padding:6px 10px;border:1px solid var(--trait);border-radius:6px;width:100%}
+#arbre b{display:block;margin:8px 0 2px;font-size:14.5px;overflow-wrap:anywhere}#arbre button{display:block;width:100%;text-align:left;border:0;padding:3px 8px;min-height:28px;overflow-wrap:anywhere}#arbre button[aria-current=true]{background:var(--encre);color:#fff}
+#edition{flex:1;min-width:0;display:flex;flex-direction:column}.barre2{display:flex;gap:10px;align-items:center;padding:6px 10px;border-bottom:1px solid var(--trait)}#nomFichier{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#editeur{flex:1}
+#poignee{height:8px;background:var(--trait);cursor:row-resize;flex:none}#poignee:hover{background:var(--doux)}
+#terms{height:38%;min-height:90px;flex:none;background:var(--nuit);position:relative}.term{position:absolute;inset:6px 0 4px 10px}
+#ongletsTerm{display:flex;gap:4px}
+@media(max-width:900px){#lecons{width:300px}#detail{width:240px}#liste{width:200px}}
+@media(max-width:700px){main{flex-direction:column}#lecons{width:auto;max-height:42%;border-right:0;border-bottom:1px solid var(--trait)}}
+.tri{padding:10px 16px 0;color:var(--doux)}.tri label{color:var(--encre);font-weight:700;margin-right:10px}

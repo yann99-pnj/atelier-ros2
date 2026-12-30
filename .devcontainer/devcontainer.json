@@ -1,0 +1,19 @@
+{
+  "name": "Atelier ROS 2",
+  "build": { "dockerfile": "Dockerfile" },
+  "remoteUser": "ubuntu",
+  "hostRequirements": { "cpus": 2 },
+  "forwardPorts": [8080],
+  "portsAttributes": {
+    "8080": { "label": "Atelier ROS 2", "onAutoForward": "openBrowser" }
+  },
+  "otherPortsAttributes": { "onAutoForward": "ignore" },
+  "postCreateCommand": "bash atelier/preparer.sh",
+  "postStartCommand": "bash atelier/demarrer.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python", "redhat.vscode-xml"],
+      "settings": { "python.analysis.extraPaths": ["/opt/ros/jazzy/lib/python3.12/site-packages"] }
+    }
+  }
+}
