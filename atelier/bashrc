@@ -2,15 +2,27 @@
 ATELIER_RACINE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 export ATELIER_RACINE
 [ -f /opt/ros/jazzy/setup.bash ] && . /opt/ros/jazzy/setup.bash
+# Les exemples d'abord, puis ton workspace par-dessus (« overlay ») : tes paquets sont prioritaires
 [ -f "$ATELIER_RACINE/ros2_ws/install/local_setup.bash" ] && . "$ATELIER_RACINE/ros2_ws/install/local_setup.bash"
+_atelier_ws() {  # suit le workspace choisi en haut de la page, même dans un terminal déjà ouvert
+  local n; n="$(cat "$HOME/.atelier_workspace" 2>/dev/null)"
+  [ -d "$ATELIER_RACINE/${n:-ros2_ws}/src" ] || n=ros2_ws
+  local d="$ATELIER_RACINE/${n:-ros2_ws}"
+  [ "$d" = "$ROS_WS" ] && return
+  local avant="$ROS_WS"; export ROS_WS="$d"
+  [ -f "$ROS_WS/install/local_setup.bash" ] && . "$ROS_WS/install/local_setup.bash"
+  [ -n "$avant" ] && cd "$ROS_WS"
+  return 0
+}
+unset ROS_WS; _atelier_ws
 export DISPLAY="${ATELIER_DISPLAY:-:1}"
 export LIBGL_ALWAYS_SOFTWARE=1          # pas de carte graphique dans le cloud : rendu par le processeur
 export QT_QPA_PLATFORM=xcb
 export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
-export ROS_WS="$ATELIER_RACINE/ros2_ws"
 alias ws='cd "$ROS_WS"'
 alias construire='(cd "$ROS_WS" && colcon build --symlink-install) && . "$ROS_WS/install/local_setup.bash"'
 if [ -n "$PS1" ]; then
+  PROMPT_COMMAND=_atelier_ws
   PS1='\[\e[1;36m\]\W\[\e[0m\] $ '
   if command -v register-python-argcomplete >/dev/null; then
     eval "$(register-python-argcomplete ros2)"; eval "$(register-python-argcomplete colcon)"

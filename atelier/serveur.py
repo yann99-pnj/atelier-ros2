@@ -21,13 +21,30 @@ from aiohttp import WSMsgType, web
 
 ICI = Path(__file__).resolve().parent
 RACINE = ICI.parent
-SRC = (RACINE / 'ros2_ws' / 'src').resolve()
+DEMO = RACINE / 'ros2_ws'
+CHOIX = Path.home() / '.atelier_workspace'
 PORT = int(os.environ.get('ATELIER_PORT', 8080))
 VNC = 5900 + int(os.environ.get('DISPLAY', ':1').lstrip(':').split('.')[0])
 NOVNC = next((p for p in ('/usr/share/novnc', '/usr/share/webapps/novnc') if os.path.isdir(p)), None)
 MAX_TERM = 8
 EXT = {'.py', '.xml', '.xacro', '.urdf', '.sdf', '.yaml', '.yml', '.md', '.txt', '.cfg', '.cpp', '.hpp',
        '.h', '.c', '.rviz', '.world', '.msg', '.srv', '.action', '.sh', '.json'}
+
+
+def workspaces():
+    return sorted(d.name for d in RACINE.iterdir() if (d / 'src').is_dir() and not d.name.startswith('.'))
+
+
+def actif():
+    try:
+        n = CHOIX.read_text().strip()
+    except OSError:
+        n = ''
+    return n if n in workspaces() else 'ros2_ws'
+
+
+def src():
+    return (RACINE / actif() / 'src').resolve()
 
 
 # ---------- Sécurité : seule notre propre page peut ouvrir un terminal ----------
@@ -58,7 +75,7 @@ class Terminal:
     def __init__(self):
         self.pid, self.fd = pty.fork()
         if self.pid == 0:
-            os.chdir(RACINE / 'ros2_ws')
+            os.chdir(RACINE / actif())
             os.environ['TERM'] = 'xterm-256color'
             os.execvp('bash', ['bash', '--rcfile', str(ICI / 'bashrc'), '-i'])
         os.set_blocking(self.fd, False)
@@ -230,20 +247,48 @@ async def api_message(req):
     return web.json_response({'texte': texte})
 
 
-# ---------- Fichiers de ros2_ws/src ----------
+# ---------- Workspaces ----------
+async def api_workspaces(_):
+    return web.json_response({'liste': workspaces(), 'actif': actif()})
+
+
+async def api_choisir(req):
+    o = await req.json()
+    n = str(o.get('nom', ''))
+    if not re.fullmatch(r'[a-z][a-z0-9_]{1,39}', n):
+        return web.json_response({'erreur': 'Utilise des minuscules, des chiffres et _ . Exemple : hrc_ws'}, status=400)
+    if n not in workspaces():
+        d = RACINE / n
+        if not o.get('creer'):
+            return web.json_response({'erreur': 'Ce workspace n’existe pas.'}, status=404)
+        if d.exists():
+            return web.json_response({'erreur': 'Ce nom est déjà pris par un dossier de l’atelier.'}, status=409)
+        (d / 'src').mkdir(parents=True)
+        (d / 'src' / '.gitkeep').touch()  # sans fichier, git ignorerait le dossier vide
+        (d / '.gitignore').write_text('build/\ninstall/\nlog/\n')
+    CHOIX.write_text(n)
+    return await api_workspaces(req)
+
+
+# ---------- Fichiers du workspace actif ----------
 def chemin(req):
-    p = (SRC / req.query.get('f', '')).resolve()
-    if not p.is_relative_to(SRC) or (p.suffix not in EXT):
+    f, base = req.query.get('f', ''), src()
+    if f.startswith('atelier_demo/') and not (base / 'atelier_demo').is_dir():
+        base = (DEMO / 'src').resolve()  # les leçons ouvrent les exemples depuis n'importe quel workspace
+    p = (base / f).resolve()
+    if not p.is_relative_to(base) or (p.suffix not in EXT):
         raise web.HTTPForbidden(text='Chemin refusé')
     return p
 
 
 async def api_fichiers(_):
+    base = src()
+
     def lister():
         r = []
-        for d, ds, fs in os.walk(SRC):
+        for d, ds, fs in os.walk(base):
             ds[:] = sorted(x for x in ds if not x.startswith('.') and x not in ('__pycache__', 'build', 'install', 'log'))
-            r += [str((Path(d) / f).relative_to(SRC)) for f in sorted(fs) if Path(f).suffix in EXT]
+            r += [str((Path(d) / f).relative_to(base)) for f in sorted(fs) if Path(f).suffix in EXT]
             if len(r) > 1500:
                 break
         return r
@@ -268,7 +313,7 @@ async def api_ecrire(req):
 def programmes_ros():
     """Nœuds, RViz et Gazebo encore en vie, même orphelins d'un terminal fermé."""
     marques = [p + '/lib/' for p in os.environ.get('AMENT_PREFIX_PATH', '').split(':') if p] + ['gz sim', 'ros2 launch', 'ros2 run']
-    marques.append(str(RACINE / 'ros2_ws' / 'install'))
+    marques += [str(RACINE / w / 'install') for w in workspaces()]
     r = []
     for d in Path('/proc').iterdir():
         if d.name.isdigit() and int(d.name) != os.getpid():
@@ -320,6 +365,7 @@ def main():
     app.add_routes([
         web.get('/', accueil), web.get('/ws/term/{i}', ws_term), web.delete('/api/term/{i}', fermer_term),
         web.get('/ws/vnc', ws_vnc), web.get('/api/graphe', api_graphe), web.get('/api/message', api_message),
+        web.get('/api/workspaces', api_workspaces), web.post('/api/workspaces', api_choisir),
         web.get('/api/fichiers', api_fichiers), web.get('/api/fichier', api_lire), web.put('/api/fichier', api_ecrire),
         web.get('/api/etat', api_etat), web.post('/api/nettoyer', api_nettoyer), web.static('/web', ICI / 'web')])
     if NOVNC:
